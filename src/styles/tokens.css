@@ -1,0 +1,53 @@
+:root {
+  /* Palette — directly tuned to reference contact sheet */
+  --burgundy: #9e0b2b;
+  --burgundy-deep: #78071f;
+  --burgundy-glow: #c81b41;
+
+  --ivory: #f2ebe1;
+  --ivory-soft: #faf7f2;
+  --ivory-line: #cfc6b9;
+  --ivory-muted: #70675c;
+
+  --beige: #e6d8c3;
+  --beige-deep: #d6c5ab;
+  --beige-line: rgba(17, 17, 17, 0.16);
+  --beige-muted: #554c41;
+
+  --brand-navy: #082a5e;
+
+  --teal: #0f3843;
+  --teal-deep: #0a2831;
+  --teal-surface: #154552;
+  --teal-line: rgba(255, 255, 255, 0.22);
+
+  --black: #070707;
+  --black-soft: #121212;
+  --black-line: rgba(255, 255, 255, 0.14);
+
+  --white: #ffffff;
+  --ink: #111111;
+  --ink-muted: #5a554f;
+
+  /* Typography — timeless editorial & institutional pairing */
+  --font-title: 'Source Serif 4', Georgia, serif;
+  --font-numeric: 'Archivo', 'Source Sans 3', sans-serif;
+  --font-display: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'Source Serif 4', Georgia, serif;
+
+  /* Layout */
+  --container-max: 1380px;
+  --gutter: clamp(1.25rem, 3.2vw, 3.25rem);
+  --nav-h: 68px;
+
+  /* Radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 9999px;
+
+  /* Motion */
+  --ease-arch: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-invert: cubic-bezier(0.19, 1, 0.22, 1);
+}
