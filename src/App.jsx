@@ -34,6 +34,7 @@ export default function App() {
   const [activeProgTab, setActiveProgTab] = useState('all');
   const [activeEventCat, setActiveEventCat] = useState('All Steps');
   const [drawerContent, setDrawerContent] = useState(null);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const filteredProgrammes = useMemo(() => {
     if (activeProgTab === 'all') return PROGRAMMES;
@@ -59,7 +60,9 @@ export default function App() {
     const target = document.querySelector(href);
     if (!target) return;
     if (lenisRef.current) {
-      lenisRef.current.scrollTo(target, { offset: -54, duration: 1.05 });
+      lenisRef.current.start();
+      lenisRef.current.resize();
+      lenisRef.current.scrollTo(target, { offset: -54, duration: 1.05, force: true });
     } else {
       target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
@@ -572,13 +575,13 @@ export default function App() {
     };
   }, []);
 
-  // Lock Lenis scroll cleanly when drawer opens
+  // Lock Lenis scroll cleanly when drawer or mobile menu opens
   useEffect(() => {
     const lenis = lenisRef.current;
     if (!lenis) return;
-    if (drawerContent) lenis.stop();
+    if (drawerContent || mobileMenuOpen) lenis.stop();
     else lenis.start();
-  }, [drawerContent]);
+  }, [drawerContent, mobileMenuOpen]);
 
   // Crisp re-stagger animation when switching Programme category tabs
   useEffect(() => {
@@ -616,6 +619,7 @@ export default function App() {
         onOpenProgramme={openProgrammeDrawer}
         onOpenPublication={openPublicationDrawer}
         onOpenTrack={openTrackDrawer}
+        onMobileMenuChange={setMobileMenuOpen}
       />
 
       <main id="main-content">
